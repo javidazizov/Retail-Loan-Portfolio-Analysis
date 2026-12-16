@@ -104,7 +104,9 @@ Filiallar üzrə kredit riskinin müqayisəli təhlilini təqdim edir:
 
 ![Branch Risk Analysis](screenshots/03_Branch_Risk_Analysis.png)
 
-**Power BI hesabatı:** [Retail_Loan_Portfolio_Analysis.pbix](powerbi/Retail_Loan_Portfolio_Analysis.pbix)
+**Power BI hesabatı:** [Retail Loan Portfolio Analysis — PBIX faylını yüklə](https://github.com/javidazizov/Retail-Loan-Portfolio-Analysis/raw/refs/heads/main/powerbi/Retail_Loan_Portfolio_Analysis.pbix)
+
+*Hesabatı yükləyin və Power BI Desktop proqramında açın.*
 
 ## İstifadə olunan SQL bilikləri
 
