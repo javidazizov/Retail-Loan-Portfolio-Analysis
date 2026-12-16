@@ -1,10 +1,26 @@
 # Pərakəndə Kredit Portfelinin Təhlili
+### Oracle SQL & Power BI
 
 ## Layihə haqqında
 
-Bu layihə Oracle SQL vasitəsilə sintetik pərakəndə kredit portfelinin təhlilini əhatə edir. Layihə çərçivəsində verilənlər bazasının qurulması, sintetik məlumatların yaradılması, məlumat keyfiyyətinin yoxlanılması, portfelin və filialların təhlili, həmçinin kredit riskini xarakterizə edən göstəricilərin hesablanması həyata keçirilir.
+Bu layihə Oracle SQL və Power BI vasitəsilə sintetik pərakəndə kredit portfelinin təhlilini əhatə edir.
 
-**Layihədəki bütün məlumatlar sintetikdir. Real müştərilərə və ya bank portfelinə aid deyil.**
+Layihənin əsas məqsədi kredit portfelinin strukturunu, dinamikasını və keyfiyyətini təhlil etmək, filiallar üzrə kredit riskini qiymətləndirmək və əsas biznes göstəricilərini interaktiv dashboard vasitəsilə təqdim etməkdir.
+
+Layihə çərçivəsində:
+- Oracle SQL vasitəsilə verilənlər bazası yaradılıb və sintetik məlumatlar generasiya edilib;
+- Məlumatların keyfiyyəti və tamlığı yoxlanılıb;
+- Kredit portfeli və filiallar üzrə təhlillər aparılıb;
+- DPD, Default Rate, PAR30, PAR60 və PAR90 göstəriciləri hesablanıb;
+- Power BI vasitəsilə interaktiv dashboard hazırlanıb.
+
+**Qeyd:** Layihədəki bütün məlumatlar sintetikdir. Real müştərilərə və ya bank portfelinə aid deyil.
+
+## İstifadə olunan texnologiyalar
+
+- **Oracle SQL** — verilənlər bazasının yaradılması, məlumatların generasiyası, yoxlanılması və analitik sorğular;
+- **Power BI Desktop** — məlumatların vizuallaşdırılması, KPI-ların və interaktiv dashboard-ların hazırlanması;
+- **DAX** — biznes göstəricilərinin və ölçülərin hesablanması.
 
 ## Verilənlər bazasının strukturu
 
@@ -52,35 +68,93 @@ Snapshot cədvəlində 12 hesabat tarixi üzrə 4 883 fərqli kredit təmsil olu
 
 **PAR hesablaması ilə bağlı qeyd:** PAR30, PAR60 və PAR90 göstəriciləri `LOAN_SNAPSHOT` cədvəlində ən son snapshot qeydi olan 4 883 kredit üzrə hesablanır. Snapshot qeydi olmayan 117 kredit bu hesablamaların həm surətinə, həm də məxrəcinə daxil edilmir.
 
+## Power BI Dashboard
+
+Power BI hesabatı üç əsas səhifədən ibarətdir.
+
+### 1. Portfolio Overview
+
+Portfelin ümumi vəziyyətini və əsas göstəricilərini əks etdirir:
+- Ümumi, aktiv, bağlanmış və defolt kreditlərin sayı;
+- İlkin kredit portfelinin məbləği və orta kredit məbləği;
+- Defolt səviyyəsi;
+- Regionlar üzrə aktiv kredit portfeli;
+- Aylıq qalıq borc dinamikası;
+- PAR30, PAR60 və PAR90 göstəriciləri və məbləğləri.
+
+![Portfolio Overview](screenshots/01_Portfolio_Overview.png)
+
+### 2. Credit Risk Analysis
+
+Kredit riskinin və gecikmələrin təhlilinə həsr olunub:
+- PAR30, PAR60 və PAR90 göstəriciləri;
+- PAR göstəricilərinin aylıq dinamikası;
+- Filiallar üzrə 30 gün və daha çox gecikməsi olan kreditlərin qalıq borcu;
+- Region və filial üzrə interaktiv filtrlər.
+
+![Credit Risk Analysis](screenshots/02_Credit_Risk_Analysis.png)
+
+### 3. Branch Risk Analysis
+
+Filiallar üzrə kredit riskinin müqayisəli təhlilini təqdim edir:
+- Filiallar üzrə PAR30 göstəricisi;
+- Filiallar üzrə Default Rate;
+- Göstəricilərin azalan sıra ilə müqayisəsi;
+- Region və filial üzrə interaktiv filtrlər.
+
+![Branch Risk Analysis](screenshots/03_Branch_Risk_Analysis.png)
+
+**Power BI hesabatı:** [Retail_Loan_Portfolio_Analysis.pbix](powerbi/Retail_Loan_Portfolio_Analysis.pbix)
+
 ## İstifadə olunan SQL bilikləri
 
-- DDL: `CREATE TABLE`, Primary Key, Foreign Key və `CHECK` məhdudiyyətləri
-- DML: `INSERT`, `UPDATE`, `DELETE`, `COMMIT`
-- `DBMS_RANDOM` və `CONNECT BY` vasitəsilə sintetik məlumatların yaradılması
-- `JOIN`, `GROUP BY`, `HAVING` və şərtli aqreqasiya
-- CTE (`WITH`)
-- Analitik funksiyalar: `ROW_NUMBER()` və `SUM() OVER()`
-- Portfel payının və defolt səviyyəsinin hesablanması
-- DPD kateqoriyalarının təhlili
-- PAR30, PAR60 və PAR90 göstəricilərinin hesablanması
-- Məlumat keyfiyyətinin və snapshot əhatə dairəsinin yoxlanılması
+- DDL: `CREATE TABLE`, Primary Key, Foreign Key və `CHECK` məhdudiyyətləri;
+- DML: `INSERT`, `UPDATE`, `DELETE`, `COMMIT`;
+- `DBMS_RANDOM` və `CONNECT BY` vasitəsilə sintetik məlumatların yaradılması;
+- `JOIN`, `GROUP BY`, `HAVING` və şərtli aqreqasiya;
+- CTE (`WITH`);
+- Analitik funksiyalar: `ROW_NUMBER()` və `SUM() OVER()`;
+- Portfel payının və defolt səviyyəsinin hesablanması;
+- DPD kateqoriyalarının təhlili;
+- PAR30, PAR60 və PAR90 göstəricilərinin hesablanması;
+- Məlumat keyfiyyətinin və snapshot əhatə dairəsinin yoxlanılması.
+
+## Power BI üzrə görülən işlər
+
+- Oracle verilənlər bazasından məlumatların Power BI-a inteqrasiyası;
+- Məlumatların vizuallaşdırılması və interaktiv dashboard-ların hazırlanması;
+- KPI Card vizuallarının yaradılması;
+- DAX measure-lar vasitəsilə göstəricilərin hesablanması;
+- Slicer-lər vasitəsilə region və filial üzrə filtrləmə;
+- Bar Chart və Line Chart vizuallarından istifadə;
+- Kredit portfelinin dinamikasının və risk göstəricilərinin təqdim edilməsi.
 
 ## Layihənin fayl strukturu
 
 ```text
 Retail-Loan-Portfolio-Analysis/
+│
 ├── README.md
-└── sql/
-    ├── 01_create_tables.sql
-    ├── 02_insert_branches_clients.sql
-    ├── 03_generate_loans.sql
-    ├── 04_generate_snapshots.sql
-    ├── 05_data_quality_checks.sql
-    ├── 06_portfolio_analysis.sql
-    └── 07_kpi_calculations.sql
+│
+├── sql/
+│   ├── 01_create_tables.sql
+│   ├── 02_insert_branches_clients.sql
+│   ├── 03_generate_loans.sql
+│   ├── 04_generate_snapshots.sql
+│   ├── 05_data_quality_checks.sql
+│   ├── 06_portfolio_analysis.sql
+│   └── 07_kpi_calculations.sql
+│
+├── powerbi/
+│   └── Retail_Loan_Portfolio_Analysis.pbix
+│
+└── screenshots/
+    ├── 01_Portfolio_Overview.png
+    ├── 02_Credit_Risk_Analysis.png
+    └── 03_Branch_Risk_Analysis.png
 ```
 
-## İcra ardıcıllığı
+## SQL skriptlərinin icra ardıcıllığı
 
 Skriptləri yalnız boş və ya ayrıca yaradılmış Oracle sxemində aşağıdakı ardıcıllıqla icra etmək lazımdır:
 
@@ -108,4 +182,6 @@ Məlumatların yaradılmasında `DBMS_RANDOM` istifadə olunduğu üçün skript
 
 ## Təkrar icra ilə bağlı qeyd
 
-Bu repozitoriya təqdim edilmiş işçi SQL faylındakı sorğuların təmizlənmiş və ardıcıllığa salınmış versiyasıdır. İlkin faylda olan köhnə və təkrarlanan variantlar əvəzinə son istifadə edilmiş məntiq saxlanılıb. Skriptlər yeni və boş Oracle sxemində başdan sona birlikdə icra edilərək hələ təsdiqlənməyib. Buna görə layihəni tam təkrar icra edilə bilən hesab etməzdən əvvəl ayrıca test sxemində yoxlamaq lazımdır. `04_generate_snapshots.sql` yalnız bir dəfə, boş `LOAN_SNAPSHOT` cədvəlində icra edilməlidir.
+Bu repozitoriya təqdim edilmiş işçi SQL faylındakı sorğuların təmizlənmiş və ardıcıllığa salınmış versiyasıdır. İlkin faylda olan köhnə və təkrarlanan variantlar əvəzinə son istifadə edilmiş məntiq saxlanılıb.
+
+Skriptlər yeni və boş Oracle sxemində başdan sona birlikdə icra edilərək hələ təsdiqlənməyib. Buna görə layihəni tam təkrar icra edilə bilən hesab etməzdən əvvəl ayrıca test sxemində yoxlamaq lazımdır. `04_generate_snapshots.sql` yalnız bir dəfə, boş `LOAN_SNAPSHOT` cədvəlində icra edilməlidir.
